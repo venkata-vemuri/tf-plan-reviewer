@@ -1,0 +1,9 @@
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+*.tfplan
+.venv/
+__pycache__/
+.env
+*token*.txt
