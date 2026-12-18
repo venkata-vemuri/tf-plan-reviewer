@@ -33,9 +33,23 @@ export ANTHROPIC_API_KEY="your-key"
 python -m plan_reviewer.cli fixtures/injection_in_tag.json --agent
 ```
 
+## Evals
+```bash
+python evals/run_agent_eval.py --runs 3      # live model, needs ANTHROPIC_API_KEY, costs a few pence
+```
+Runs the agent on every fixture several times and checks each report: it used the tools, followed the report
+format, named every resource the fixed rules flagged, did not clear a flagged plan as "none found", and did not
+invent a high risk on the harmless plan. The checks are simple string tests, so they catch a fooled or lazy
+model but are not a judgement of how good an explanation is. They live in `plan_reviewer/evalchecks.py` and
+are unit-tested without a model, including a test that a fooled model fails them.
+The first live run failed one check on the harmless plan. The model had written "no data loss is expected" and the
+check matched the phrase "data loss". The model was right and the check was wrong, so the check now ignores negated
+mentions, and that exact text is a regression test. A single live review used
+about 3,200 input and 800 output tokens.
+
 ## Status
-Step 2 of 3. Done: parser, rules, agent loop, 18 unit tests (the agent tests use a scripted fake model, so
-they need no key). Next: evals against a live model, including the prompt-injection fixture.
+Step 3 of 3 built. 23 unit tests run in CI with no key (the agent tests use a scripted fake model). The live eval
+is run by hand.
 
 ## About the fixtures
 The plans in `fixtures/` are small hand-written examples in the real plan JSON shape. They are not from any
