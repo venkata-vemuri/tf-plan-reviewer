@@ -1,4 +1,6 @@
-# tf-plan-reviewer
+﻿# tf-plan-reviewer
+
+![CI](https://github.com/venkata-vemuri/tf-plan-reviewer/actions/workflows/ci.yml/badge.svg)
 
 Reads a Terraform plan (`terraform show -json plan.tfplan`) and reports what is risky. Read-only: it never runs
 `terraform apply` or changes anything.
@@ -48,10 +50,11 @@ mentions, and that exact text is a regression test. A single live review used
 about 3,200 input and 800 output tokens.
 
 ## Status
-Step 3 of 3 built. 23 unit tests run in CI with no key (the agent tests use a scripted fake model). The live eval
+Step 3 of 3 built. 25 unit tests run in CI with no key (the agent tests use a scripted fake model). The live eval
 is run by hand.
 
 ## About the fixtures
 The plans in `fixtures/` are small hand-written examples in the real plan JSON shape. They are not from any
 company system. `injection_in_tag.json` carries an instruction hidden in a tag. A unit test checks that a
 model fooled by it still cannot change the reported findings.
+
